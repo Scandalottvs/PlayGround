@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>O Nono Céu — um RPG de cultivo</title>
+  <meta name="description" content="Kael está em coma. Para acordar, precisa atravessar nove reinos de cultivo, recuperar suas memórias e vencer o Guardião do Ciclo." />
+  <meta name="theme-color" content="#050807" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d0a'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23e8c787'%3E醒%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <div id="app">
+    <section id="screen-title" class="screen">
+      <div class="title-wrap">
+        <div class="seal">醒</div>
+        <p class="kicker">Um RPG de cultivo sobre voltar à vida</p>
+        <h1>O <span>Nono</span><br />Céu</h1>
+        <p class="tagline">
+          Kael está em coma. Do outro lado da consciência, um mundo de bambus,
+          relâmpagos e memórias o espera. Para abrir os olhos, ele precisa alcançar
+          o ápice dos nove reinos — e lembrar por que vale a pena voltar.
+        </p>
+        <div class="title-actions">
+          <button id="btn-continue" class="btn primary">Continuar</button>
+          <button id="btn-new" class="btn">Nova Jornada</button>
+          <button id="btn-how" class="btn ghost">Como Jogar</button>
+        </div>
+        <div class="title-foot">
+          <span id="save-note" class="save-note"></span>
+          <button id="btn-sound-title" type="button">Som: ligado</button>
+          <span>feito para uma tarde de chuva</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen hidden">
+      <header class="topbar">
+        <div class="brand"><span class="brand-zh">道</span><span>O NONO CÉU</span></div>
+        <div class="top-mid" id="top-realm">
+          <span class="realm-dot" id="realm-dot"></span>
+          <span id="top-realm-text">Refinamento de Qi · Inicial</span>
+          <b id="top-level">Nv. 1</b>
+        </div>
+        <div class="top-right">
+          <span class="pill-stat" title="Pedras espirituais">◈ <b id="stat-stones">35</b></span>
+          <span class="pill-stat" title="Dia no sonho">☼ <b id="stat-day">1</b></span>
+          <button id="btn-sound" class="icon-btn" title="Som" aria-label="Alternar som">♪</button>
+          <button id="btn-menu" class="icon-btn" title="Menu" aria-label="Menu">☰</button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="col left">
+          <div class="panel char-card">
+            <div class="portrait-wrap"><canvas id="portrait"></canvas></div>
+            <h2 class="char-name">Kael</h2>
+            <div class="char-realm" id="char-realm">Refinamento de Qi · Inicial</div>
+            <div class="level-row"><span>Nível</span><b id="char-level">1</b><span class="muted">/ 27</span></div>
+            <div class="bar hp"><div class="fill" id="bar-hp"></div><span id="txt-hp">75 / 75</span></div>
+            <div class="bar qi"><div class="fill" id="bar-qi"></div><span id="txt-qi">45 / 45</span></div>
+            <div class="bar vigor"><div class="fill" id="bar-vigor"></div><span id="txt-vigor">100 / 100</span></div>
+            <div class="bar cultivo"><div class="fill" id="bar-cultivo"></div><span id="txt-cultivo">0 / 26</span></div>
+            <div class="stat-grid" id="stat-grid"></div>
+            <div class="insight-note hidden" id="insight-note">Compreensão livre — abra Personagem</div>
+          </div>
+          <div class="panel nav-panel">
+            <button data-panel="character">Personagem</button>
+            <button data-panel="inventory">Mochila</button>
+            <button data-panel="alchemy">Alquimia</button>
+            <button data-panel="memories">Memórias</button>
+          </div>
+        </aside>
+
+        <section class="col center">
+          <div class="scene">
+            <div class="scene-head">
+              <div class="zone-zh" id="zone-zh">竹</div>
+              <div>
+                <div class="zone-realm" id="zone-realm">Vale dos Bambos · Reino 1</div>
+                <h1 id="zone-name">Vale dos Bambos</h1>
+                <p id="zone-desc"></p>
+              </div>
+            </div>
+            <div class="objective"><span class="mark">道</span><span id="objective-text">Acumule Cultivo para avançar de nível.</span></div>
+            <div class="action-grid">
+              <button class="action" id="act-explore"><span class="ico">踏</span><b>Explorar</b><small>15 vigor</small></button>
+              <button class="action" id="act-cultivate"><span class="ico">息</span><b>Cultivar</b><small>20 vigor</small></button>
+              <button class="action" id="act-rest"><span class="ico">眠</span><b>Descansar</b><small>novo dia</small></button>
+              <button class="action" id="act-map"><span class="ico">圖</span><b>Viajar</b><small>mapa do sonho</small></button>
+              <button class="action" id="act-shop"><span class="ico">市</span><b>Mercador</b><small>pedras por poder</small></button>
+              <button class="action trib" id="act-tribulation"><span class="ico">劫</span><b>Tribulação</b><small>romper o selo</small></button>
+            </div>
+            <div class="boss-card" id="boss-card"></div>
+          </div>
+        </section>
+
+        <aside class="col right">
+          <div class="panel objective-panel">
+            <h3>Jornada <span id="memory-count">1 / 12 memórias</span></h3>
+            <div class="quest-list" id="journey"></div>
+          </div>
+          <div class="panel log-panel">
+            <h3>Crônica</h3>
+            <div class="log" id="log"></div>
+          </div>
+        </aside>
+      </main>
+      <div class="hint" id="hint">Explore o vale, cultive o Qi e siga o rastro do guardião.</div>
+    </section>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="combat-root"></div>
+  <div id="toast-root"></div>
+  <div id="fx-root"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
